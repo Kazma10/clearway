@@ -89,6 +89,11 @@ confirmed = st.checkbox(
     help="The text is sent to an outside LLM provider, so real notes are not allowed.",
 )
 
+# Drop the last result as soon as anything it was based on changes.
+form = (choice, text, note_type, prompt_version)
+if "result" in st.session_state and st.session_state["result"]["form"] != form:
+    del st.session_state["result"]
+
 can_submit = confirmed and bool(text.strip())
 # can_submit is checked again because a click can arrive just before the button is disabled.
 if st.button("Find the barrier", type="primary", disabled=not can_submit) and can_submit:
@@ -102,13 +107,14 @@ if st.button("Find the barrier", type="primary", disabled=not can_submit) and ca
     with st.spinner("Reading the note..."):
         # Kept in the session so that the comparison toggle does not call the LLM again.
         st.session_state["result"] = {
+            "form": form,
             "note": submitted,
             "llm": ask_llm(submitted, prompt_version),
             "baseline": predict_baseline(submitted),
         }
 
-result = st.session_state.get("result")
-if result and result["note"].text == text:  # Never show a result under a different note.
+if "result" in st.session_state:
+    result = st.session_state["result"]
     columns = st.columns(2 if show_baseline else 1)
     with columns[0]:
         show_result(

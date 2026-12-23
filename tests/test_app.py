@@ -61,6 +61,20 @@ def test_a_different_note_clears_the_confirmation_and_the_old_result(app, change
     assert not app.metric
 
 
+def test_an_old_result_does_not_come_back(app):
+    submit(app)
+    app.selectbox[0].select("SYN-001").run()
+    app.selectbox[0].select("Paste my own").run()
+    assert not app.metric
+
+
+def test_changing_the_note_type_clears_the_result(app):
+    submit(app)
+    app.selectbox[1].select("nursing").run()
+    assert not app.exception
+    assert not app.metric
+
+
 def test_an_old_tick_does_not_carry_over_to_edited_text(app):
     """A quick click can reach the server with the browser's old tick still set."""
     submit(app)
