@@ -166,7 +166,8 @@ def build_report(
             ],
         ),
         "- **Span validity**: share of all notes where the prediction passed every check, "
-        "including quoting text that is really in the note. The rest count as wrong.\n"
+        "including quoting text that is really in the note. The rest count as wrong. It does not "
+        "show that the quote supports the barrier: a person has to judge that.\n"
         "- **Abstention**: share of all notes where the prediction was `none`.\n"
         "- **Cost and latency** are from when each answer was first requested, "
         "so cached runs show the same figures.",

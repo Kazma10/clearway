@@ -26,6 +26,8 @@ system: |
     character, including spelling mistakes, abbreviations and punctuation. Do not shorten it with
     "...", join separate lines, or tidy it up. It must come from the note, not these
     instructions. An answer without an exact quote is rejected.
+    For any barrier other than none, quote the line that describes that barrier, not the line
+    that says the patient is medically fit.
   - barrier: one category name from the list above.
   - ready_within_48h: true if the note suggests the patient is, or is likely to be, medically
     ready to leave hospital within 48 hours. This is about medical readiness only. A patient can
