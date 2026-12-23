@@ -1,6 +1,6 @@
 # Barrier detection evaluation
 
-Generated 2026-12-23 12:14:13 UTC. New LLM calls: 40 (the other 0 answers came from the cache).
+Generated 2026-12-23 12:19:20 UTC. New LLM calls: 0 (the other 40 answers came from the cache).
 
 > **No accuracy figure yet.** data/gold/labels.csv has no labels for this dataset. Only the measures that need no labels are filled in.
 
@@ -18,7 +18,7 @@ python scripts/evaluate.py --prompt v1 --dataset synthetic --provider anthropic 
 | Gold label version | sha256:5d57d6f31410 |
 | Baseline version | keywords-v1 |
 | Random seed | 0 |
-| Code version | 63a33a5 |
+| Code version | 3fa3bd4 |
 
 ## Results
 
@@ -54,7 +54,7 @@ None.
 | SYN-012 | `equipment_adaptation` | `home_care_package` |
 | SYN-015 | `family_decision` | `care_home_bed` |
 | SYN-016 | `take_home_medicines` | `home_care_package` |
-| SYN-018 | `transport` | `home_care_package` |
+| SYN-018 | `transport` | `take_home_medicines` |
 | SYN-019 | `none` | `home_care_package` |
 | SYN-023 | `none` | `take_home_medicines` |
 | SYN-024 | `none` | `take_home_medicines` |
