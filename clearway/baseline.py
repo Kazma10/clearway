@@ -52,6 +52,16 @@ def _found(pattern: str, text: str) -> bool:
     return re.search(pattern, text, flags=re.IGNORECASE) is not None
 
 
+def _barriers_in_order(line: str) -> list[Barrier]:
+    """The categories with a keyword on this line, in the order they are mentioned."""
+    positions = {}
+    for barrier, pattern in KEYWORDS.items():
+        match = re.search(pattern, line, flags=re.IGNORECASE)
+        if match:
+            positions[barrier] = match.start()
+    return sorted(positions, key=lambda barrier: positions[barrier])
+
+
 def _lines_with_offsets(text: str) -> list[tuple[int, str]]:
     """Each non-blank line without surrounding spaces, and where it starts in the note."""
     lines = []
@@ -71,12 +81,11 @@ def predict_baseline(note: Note) -> Prediction:
 
     for start, line in lines:
         points = 2 if _found(WAITING, line) else 1
-        for barrier, pattern in KEYWORDS.items():
-            if _found(pattern, line):
-                scores[barrier] = scores.get(barrier, 0) + points
-                # Quote the strongest line for each category.
-                if barrier not in evidence or points > evidence[barrier][0]:
-                    evidence[barrier] = (points, start, line)
+        for barrier in _barriers_in_order(line):
+            scores[barrier] = scores.get(barrier, 0) + points
+            # Quote the strongest line for each category.
+            if barrier not in evidence or points > evidence[barrier][0]:
+                evidence[barrier] = (points, start, line)
 
     if scores:
         # max() returns the first of any tied entries, and dicts keep the order we added them.

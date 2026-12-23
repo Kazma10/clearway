@@ -40,6 +40,18 @@ def test_a_waiting_word_outweighs_a_passing_mention():
     assert prediction.confidence == pytest.approx(2 / 3)
 
 
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("TTOs given. POC in place.", Barrier.TAKE_HOME_MEDICINES),
+        ("POC in place. TTOs given.", Barrier.HOME_CARE_PACKAGE),
+        ("TTOs given.\nPOC in place.", Barrier.TAKE_HOME_MEDICINES),
+    ],
+)
+def test_a_tie_goes_to_the_first_mentioned(text, expected):
+    assert run(text).barrier is expected
+
+
 def test_keywords_match_whole_words_only():
     assert run("Pt is not swollen. Epoch noted.").barrier is Barrier.NONE
 
