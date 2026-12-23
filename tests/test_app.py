@@ -61,6 +61,19 @@ def test_a_different_note_clears_the_confirmation_and_the_old_result(app, change
     assert not app.metric
 
 
+def test_an_old_tick_does_not_carry_over_to_edited_text(app):
+    """A quick click can reach the server with the browser's old tick still set."""
+    submit(app)
+    old_tick = app.checkbox[0].id
+    app.text_area[0].input("A different note")
+    app.button[0].click()
+    app.run()
+    assert not app.exception
+    assert app.checkbox[0].id != old_tick
+    assert app.button[0].disabled
+    assert not app.metric
+
+
 def test_missing_api_key_is_explained(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     app = submit(AppTest.from_file(str(REPO_ROOT / "app.py"), default_timeout=30))

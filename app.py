@@ -59,26 +59,16 @@ def show_result(title: str, note: Note, result: Prediction | str, confidence_hel
     st.caption(f"{result.model_version}, {result.prompt_version}")
 
 
-def note_changed() -> None:
-    """A different note needs its own confirmation, and must not sit above an old result."""
-    st.session_state["confirmed"] = False
-    st.session_state.pop("result", None)
-
-
 st.set_page_config(page_title="Clearway barrier detection", layout="wide")
 st.title("Clearway: discharge barrier detection")
 st.info("Each result is a suggestion for a clinician to confirm. It is not a discharge decision.")
 
 examples = {note.note_id: note for note in load_notes("synthetic")}
-choice = st.selectbox("Note", [OWN_NOTE, *examples], on_change=note_changed)
+choice = st.selectbox("Note", [OWN_NOTE, *examples])
 example = examples.get(choice)
 # The key includes the choice, so picking another example refreshes the box.
 text = st.text_area(
-    "Ward note",
-    value=example.text if example else "",
-    height=220,
-    key=f"text-{choice}",
-    on_change=note_changed,
+    "Ward note", value=example.text if example else "", height=220, key=f"text-{choice}"
 )
 
 note_types = ["ward_round", "nursing", "discharge_summary"]
@@ -91,13 +81,17 @@ note_type = left.selectbox(
 )
 prompt_version = right.selectbox("Prompt version", available_prompts())
 show_baseline = st.toggle("Compare with the keyword baseline")
+# The key includes the text, so each confirmation belongs to one exact note. Resetting a shared
+# tick box instead is not safe: a quick click can arrive with the old tick still set.
 confirmed = st.checkbox(
     "This note is made up. It contains no real patient information.",
-    key="confirmed",
+    key=f"confirmed-{hash(text)}",
     help="The text is sent to an outside LLM provider, so real notes are not allowed.",
 )
 
-if st.button("Find the barrier", type="primary", disabled=not (confirmed and text.strip())):
+can_submit = confirmed and bool(text.strip())
+# can_submit is checked again because a click can arrive just before the button is disabled.
+if st.button("Find the barrier", type="primary", disabled=not can_submit) and can_submit:
     submitted = Note(
         note_id=example.note_id if example else "PASTED",
         text=text,
@@ -113,8 +107,8 @@ if st.button("Find the barrier", type="primary", disabled=not (confirmed and tex
             "baseline": predict_baseline(submitted),
         }
 
-if "result" in st.session_state:
-    result = st.session_state["result"]
+result = st.session_state.get("result")
+if result and result["note"].text == text:  # Never show a result under a different note.
     columns = st.columns(2 if show_baseline else 1)
     with columns[0]:
         show_result(
