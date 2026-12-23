@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "CHC full assessment outstanding, date tbc.",
+    "barrier": "assessment",
+    "ready_within_48h": true,
+    "confidence": 0.8
+  },
+  "usage": {
+    "input_tokens": 1190,
+    "output_tokens": 274,
+    "cost_usd": 0.000256
+  },
+  "latency_s": 1.51
+}

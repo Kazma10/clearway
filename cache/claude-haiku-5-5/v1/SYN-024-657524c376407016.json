@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "14:00: TTOs now on ward, checked + given to pt.",
+    "barrier": "none",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1182,
+    "output_tokens": 314,
+    "cost_usd": 0.00027519999999999997
+  },
+  "latency_s": 1.769
+}

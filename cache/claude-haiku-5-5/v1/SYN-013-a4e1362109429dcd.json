@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "SW not yet allocated. Care needs assessment outstanding, can't plan d/c destination until done.",
+    "barrier": "assessment",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1208,
+    "output_tokens": 75,
+    "cost_usd": 0.0001583
+  },
+  "latency_s": 0.723
+}

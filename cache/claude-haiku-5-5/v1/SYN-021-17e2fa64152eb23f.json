@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "- awaiting OT assessment before d/c can be planned, ref made Mon",
+    "barrier": "assessment",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1210,
+    "output_tokens": 64,
+    "cost_usd": 0.000153
+  },
+  "latency_s": 0.694
+}

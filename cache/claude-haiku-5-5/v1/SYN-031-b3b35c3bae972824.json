@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Wants to talk to her brother at the wkend before saying yes.",
+    "barrier": "family_decision",
+    "ready_within_48h": true,
+    "confidence": 0.75
+  },
+  "usage": {
+    "input_tokens": 1205,
+    "output_tokens": 321,
+    "cost_usd": 0.000281
+  },
+  "latency_s": 1.665
+}

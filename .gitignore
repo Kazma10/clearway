@@ -1,0 +1,20 @@
+# Real patient data must never be committed
+data/real/
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

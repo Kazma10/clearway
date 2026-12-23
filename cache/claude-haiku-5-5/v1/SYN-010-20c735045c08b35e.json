@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "D/C coordinator rang - care agency can't pick up the double-up calls until next wk, still looking for another provider.",
+    "barrier": "home_care_package",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1221,
+    "output_tokens": 435,
+    "cost_usd": 0.0003396
+  },
+  "latency_s": 2.456
+}

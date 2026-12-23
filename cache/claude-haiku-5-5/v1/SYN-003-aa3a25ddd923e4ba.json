@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Not medically ready.",
+    "barrier": "none",
+    "ready_within_48h": false,
+    "confidence": 0.8
+  },
+  "usage": {
+    "input_tokens": 1216,
+    "output_tokens": 261,
+    "cost_usd": 0.0002521
+  },
+  "latency_s": 1.563
+}

@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Obs stable, MFFD since Mon.",
+    "barrier": "none",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1199,
+    "output_tokens": 248,
+    "cost_usd": 0.0002439
+  },
+  "latency_s": 1.418
+}

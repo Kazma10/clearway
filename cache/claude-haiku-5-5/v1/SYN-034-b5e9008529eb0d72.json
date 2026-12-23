@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Community IV team has no capacity until next wk so staying in for now.",
+    "barrier": "other",
+    "ready_within_48h": true,
+    "confidence": 0.8
+  },
+  "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 257,
+    "cost_usd": 0.0002476
+  },
+  "latency_s": 1.497
+}
