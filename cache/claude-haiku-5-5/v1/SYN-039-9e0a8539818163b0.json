@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Medically and surgically fit.",
+    "barrier": "equipment_adaptation",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1171,
+    "output_tokens": 57,
+    "cost_usd": 0.00014560000000000002
+  },
+  "latency_s": 0.807
+}

@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Hosp transport booked 10am, not arrived by 17:30. PTS say no crew available today. Rebooked tomorrow.",
+    "barrier": "transport",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1163,
+    "output_tokens": 84,
+    "cost_usd": 0.0001583
+  },
+  "latency_s": 0.82
+}

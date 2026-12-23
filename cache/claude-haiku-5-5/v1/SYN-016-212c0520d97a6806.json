@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "D/C held - new dosette box needed as meds changed (apixaban started, amlodipine stopped). Pharmacy say ready tomorrow am.",
+    "barrier": "take_home_medicines",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1159,
+    "output_tokens": 95,
+    "cost_usd": 0.00016340000000000001
+  },
+  "latency_s": 0.783
+}

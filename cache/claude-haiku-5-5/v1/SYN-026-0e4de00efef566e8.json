@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "TTOs not back from pharmacy, chased x2. Told another 2-3 hrs.",
+    "barrier": "take_home_medicines",
+    "ready_within_48h": true,
+    "confidence": 0.95
+  },
+  "usage": {
+    "input_tokens": 1137,
+    "output_tokens": 76,
+    "cost_usd": 0.0001517
+  },
+  "latency_s": 0.819
+}

@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Family yet to decide which one, mtg w them Thurs.",
+    "barrier": "family_decision",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1156,
+    "output_tokens": 63,
+    "cost_usd": 0.00014710000000000002
+  },
+  "latency_s": 0.815
+}

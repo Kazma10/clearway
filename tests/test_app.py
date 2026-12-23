@@ -1,0 +1,55 @@
+"""Runs the demo page without a browser, and with the LLM replaced by a fake."""
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from clearway.data import REPO_ROOT
+from clearway.extract import interface
+from clearway.extract.interface import FakeLLMClient
+
+NOTE = "MFFD\nawaiting POC <b>today</b>"
+ANSWER = {
+    "source_quote": "awaiting POC <b>today</b>",
+    "barrier": "home_care_package",
+    "ready_within_48h": True,
+    "confidence": 0.9,
+}
+
+
+def submit(app: AppTest) -> AppTest:
+    app.run()
+    app.text_area[0].input(NOTE)
+    app.checkbox[0].check()
+    app.run()
+    app.button[0].click()
+    return app.run()
+
+
+@pytest.fixture
+def app(monkeypatch):
+    monkeypatch.setattr(interface, "build_client", lambda: FakeLLMClient([ANSWER]))
+    return AppTest.from_file(str(REPO_ROOT / "app.py"), default_timeout=30)
+
+
+def test_shows_the_barrier_and_the_baseline_toggle(app):
+    submit(app)
+    assert not app.exception
+    assert [item.value for item in app.metric] == ["home_care_package", "90%", "Yes"]
+
+    # The fake has one answer, so this also proves the toggle does not call the LLM again.
+    app.toggle[0].set_value(True).run()
+    assert not app.exception and not app.error
+    assert len(app.metric) == 6
+
+
+def test_needs_confirmation_that_the_note_is_made_up(app):
+    app.run()
+    app.text_area[0].input(NOTE).run()
+    assert app.button[0].disabled
+
+
+def test_missing_api_key_is_explained(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    app = submit(AppTest.from_file(str(REPO_ROOT / "app.py"), default_timeout=30))
+    assert not app.exception
+    assert "ANTHROPIC_API_KEY" in app.error[0].value

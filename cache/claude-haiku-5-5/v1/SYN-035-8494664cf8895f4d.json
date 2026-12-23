@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Awaiting patient transport since 11:15, no ETA. Given lunch + tea. PAs up to date.",
+    "barrier": "transport",
+    "ready_within_48h": true,
+    "confidence": 0.95
+  },
+  "usage": {
+    "input_tokens": 1168,
+    "output_tokens": 74,
+    "cost_usd": 0.0001538
+  },
+  "latency_s": 0.828
+}

@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Plan: awaiting nursing home placement, 2 homes declined, ref sent to further 3.",
+    "barrier": "care_home_bed",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1194,
+    "output_tokens": 77,
+    "cost_usd": 0.00015790000000000002
+  },
+  "latency_s": 0.799
+}

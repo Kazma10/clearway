@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "MFFD. Residential home has assessed and accepted him, waiting for room to become free, ?early next week.",
+    "barrier": "care_home_bed",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1144,
+    "output_tokens": 79,
+    "cost_usd": 0.0001539
+  },
+  "latency_s": 0.736
+}

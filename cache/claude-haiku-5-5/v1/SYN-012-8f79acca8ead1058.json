@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Plan: hospital bed + pressure mattress ordered for home, delivery awaited - ?Fri",
+    "barrier": "equipment_adaptation",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1166,
+    "output_tokens": 78,
+    "cost_usd": 0.00015560000000000001
+  },
+  "latency_s": 0.704
+}

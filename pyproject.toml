@@ -26,6 +26,10 @@ target-version = "py311"
 # E/F/W: basic errors, I: import order, B: common bugs, UP: modern syntax
 select = ["E", "F", "W", "I", "B", "UP"]
 
+[tool.ruff.lint.per-file-ignores]
+# Ward notes contain long lines, and wrapping them would change the notes.
+"scripts/generate_notes.py" = ["E501"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "POC offered + available from tomorrow but pt not sure he wants carers in the house. Asked for time to think it over.",
+    "barrier": "family_decision",
+    "ready_within_48h": true,
+    "confidence": 0.8
+  },
+  "usage": {
+    "input_tokens": 1148,
+    "output_tokens": 80,
+    "cost_usd": 0.00015480000000000002
+  },
+  "latency_s": 0.969
+}

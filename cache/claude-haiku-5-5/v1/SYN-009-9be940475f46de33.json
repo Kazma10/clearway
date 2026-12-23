@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Everything ready. Needs bariatric stretcher ambulance - earliest slot Weds.",
+    "barrier": "transport",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1175,
+    "output_tokens": 72,
+    "cost_usd": 0.0001535
+  },
+  "latency_s": 0.784
+}
