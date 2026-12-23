@@ -6,6 +6,7 @@ from streamlit.testing.v1 import AppTest
 from clearway.data import REPO_ROOT
 from clearway.extract import interface
 from clearway.extract.interface import FakeLLMClient
+from clearway.models import Barrier
 
 NOTE = "MFFD\nawaiting POC <b>today</b>"
 ANSWER = {
@@ -33,12 +34,23 @@ def app(monkeypatch):
 def test_shows_the_barrier_and_the_baseline_toggle(app):
     submit(app)
     assert not app.exception
-    assert [item.value for item in app.metric] == ["home_care_package", "90%", "Yes"]
+    assert "Home care package" in [item.value for item in app.subheader]
+    assert [item.value for item in app.metric] == ["Likely", "90%"]
 
     # The fake has one answer, so this also proves the toggle does not call the LLM again.
     app.toggle[0].set_value(True).run()
     assert not app.exception and not app.error
-    assert len(app.metric) == 6
+    assert len(app.metric) == 4
+
+
+@pytest.mark.parametrize("barrier", list(Barrier))
+def test_shows_the_definition_word_for_word_from_devin_md(monkeypatch, barrier):
+    answer = ANSWER | {"barrier": barrier.value}
+    monkeypatch.setattr(interface, "build_client", lambda: FakeLLMClient([answer]))
+    app = submit(AppTest.from_file(str(REPO_ROOT / "app.py"), default_timeout=30))
+    taxonomy = (REPO_ROOT / "Devin.md").read_text(encoding="utf-8")
+    line = next(line for line in taxonomy.splitlines() if f"`{barrier.value}`" in line)
+    assert line.split("—", 1)[1].strip() in [item.value for item in app.markdown]
 
 
 def test_needs_confirmation_that_the_note_is_made_up(app):

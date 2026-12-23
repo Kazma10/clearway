@@ -68,6 +68,7 @@ Devin.md                 Project context and rules
 LABELLING_GUIDE.md       How to label notes
 DATA_SOURCES.md          Which datasets are approved
 app.py                   Demo page
+.streamlit/config.toml   Demo page colours
 clearway/
   models.py              Data shapes, and the check that every quote is real
   data.py                Loads notes and labels
