@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "1. awaiting step-down bed for ongoing rehab, ref accepted",
+    "barrier": "short_term_bed",
+    "ready_within_48h": true,
+    "confidence": 0.93
+  },
+  "usage": {
+    "input_tokens": 1240,
+    "output_tokens": 70,
+    "cost_usd": 0.000159
+  },
+  "latency_s": 0.805
+}

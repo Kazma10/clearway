@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "TTOs still in pharmacy. Transport booked for 16:00 but will need cancelling if meds not up in time, next slot tomorrow.",
+    "barrier": "take_home_medicines",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1186,
+    "output_tokens": 93,
+    "cost_usd": 0.00016510000000000003
+  },
+  "latency_s": 0.81
+}

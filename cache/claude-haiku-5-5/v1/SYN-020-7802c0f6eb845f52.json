@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "- TTO needs writing - pred 5/7 + inhalers. Can't go until done",
+    "barrier": "take_home_medicines",
+    "ready_within_48h": true,
+    "confidence": 0.93
+  },
+  "usage": {
+    "input_tokens": 1226,
+    "output_tokens": 74,
+    "cost_usd": 0.00015960000000000003
+  },
+  "latency_s": 0.711
+}

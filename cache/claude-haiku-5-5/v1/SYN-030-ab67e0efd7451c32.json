@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Plan:\n- awaiting POC QDS, ref w brokerage, no start date yet",
+    "barrier": "home_care_package",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1230,
+    "output_tokens": 71,
+    "cost_usd": 0.0001585
+  },
+  "latency_s": 0.716
+}

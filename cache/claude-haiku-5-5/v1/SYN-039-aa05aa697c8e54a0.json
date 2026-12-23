@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "D/C on hold - wheelchair and commode not yet delivered by equipment store. Family can support at home once in place.",
+    "barrier": "equipment_adaptation",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1210,
+    "output_tokens": 81,
+    "cost_usd": 0.0001615
+  },
+  "latency_s": 0.654
+}

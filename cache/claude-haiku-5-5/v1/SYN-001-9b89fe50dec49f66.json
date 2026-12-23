@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Housing officer looking for emergency accommodation, nothing available yet. Cannot d/c to street.",
+    "barrier": "other",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1214,
+    "output_tokens": 292,
+    "cost_usd": 0.0002674
+  },
+  "latency_s": 1.76
+}

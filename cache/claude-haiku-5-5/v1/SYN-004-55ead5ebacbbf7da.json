@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "POC start still tbc by brokerage, chased again today, no provider found.",
+    "barrier": "home_care_package",
+    "ready_within_48h": true,
+    "confidence": 0.85
+  },
+  "usage": {
+    "input_tokens": 1186,
+    "output_tokens": 217,
+    "cost_usd": 0.00022710000000000002
+  },
+  "latency_s": 1.24
+}

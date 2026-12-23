@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Medically fit. Accepted by intermediate care unit but no beds til at least Thurs.",
+    "barrier": "short_term_bed",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1198,
+    "output_tokens": 75,
+    "cost_usd": 0.0001573
+  },
+  "latency_s": 0.69
+}

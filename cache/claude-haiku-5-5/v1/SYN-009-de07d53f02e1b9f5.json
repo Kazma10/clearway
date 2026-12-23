@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Needs bariatric stretcher ambulance - earliest slot Weds.",
+    "barrier": "transport",
+    "ready_within_48h": true,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1214,
+    "output_tokens": 311,
+    "cost_usd": 0.00027689999999999995
+  },
+  "latency_s": 1.637
+}

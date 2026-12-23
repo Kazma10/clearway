@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Nobody lined up to go in yet. Not safe at home w/o this.",
+    "barrier": "home_care_package",
+    "ready_within_48h": true,
+    "confidence": 0.7
+  },
+  "usage": {
+    "input_tokens": 1234,
+    "output_tokens": 305,
+    "cost_usd": 0.0002759
+  },
+  "latency_s": 1.691
+}

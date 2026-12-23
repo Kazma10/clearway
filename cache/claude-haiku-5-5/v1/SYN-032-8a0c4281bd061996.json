@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Not for d/c, remains unwell.",
+    "barrier": "none",
+    "ready_within_48h": false,
+    "confidence": 0.95
+  },
+  "usage": {
+    "input_tokens": 1189,
+    "output_tokens": 50,
+    "cost_usd": 0.0001439
+  },
+  "latency_s": 0.709
+}

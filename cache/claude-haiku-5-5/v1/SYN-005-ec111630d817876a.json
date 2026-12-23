@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "source_quote": "Imp: septic, not MFFD",
+    "barrier": "none",
+    "ready_within_48h": false,
+    "confidence": 0.9
+  },
+  "usage": {
+    "input_tokens": 1228,
+    "output_tokens": 49,
+    "cost_usd": 0.0001473
+  },
+  "latency_s": 0.61
+}
