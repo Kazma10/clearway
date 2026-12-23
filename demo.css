@@ -1,0 +1,90 @@
+/* Styles for the demo page that .streamlit/config.toml can't set.
+   A name like .st-key-header comes from key="header" in app.py. */
+
+.stMainBlockContainer {
+  max-width: 80rem;
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+.stAppHeader {
+  background: transparent;
+}
+
+/* Green bar across the full width of the page */
+.st-key-header {
+  margin-bottom: 1.5rem;
+  padding: 1rem 0;
+  background: #0b4a38;
+  box-shadow: 0 0 0 100vmax #0b4a38;
+  clip-path: inset(0 -100vmax);
+}
+.st-key-header h1,
+.st-key-header p {
+  padding: 0;
+  color: #fff;
+}
+
+/* Small print: darker than the default, which is hard to read */
+[data-testid="stCaptionContainer"] {
+  color: #52635c;
+  opacity: 1;
+}
+
+.stMain h2 {
+  padding-top: 0;
+}
+.stMain h3 {
+  padding: 0 0 0.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Items that wrap onto a new line sit closer together than items side by side */
+.stMain .stHorizontalBlock:has(> .stElementContainer) {
+  row-gap: 1rem;
+}
+
+.stButton button {
+  min-height: 2.875rem;
+}
+.stButton button[kind="primary"]:hover:enabled {
+  background: #08382a;
+}
+.stButton button p {
+  font-weight: 600;
+}
+
+.st-key-empty {
+  min-height: 20rem;
+  padding: 1.5rem;
+  background: #f1f5f3;
+  border-radius: 0.5rem;
+}
+
+/* The note, with the supporting line marked as if by a highlighter */
+.evidence {
+  padding: 1rem 1.25rem;
+  background: #f1f5f3;
+  border-radius: 0.5rem;
+  color: #3f5049;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.evidence mark {
+  padding: 0.15em 0;
+  background: linear-gradient(#ffe14d, #ffe14d) no-repeat 0 0 / 100% 100%;
+  color: #10231c;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evidence mark {
+    animation: highlight 0.5s ease-out;
+  }
+}
+@keyframes highlight {
+  from {
+    background-size: 0 100%;
+  }
+}

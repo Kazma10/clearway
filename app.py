@@ -6,6 +6,7 @@ Nothing typed here is saved to disk or written to a log.
 """
 
 import html
+from pathlib import Path
 
 import streamlit as st
 
@@ -43,12 +44,7 @@ def highlighted_note(note: Note, prediction: Prediction) -> str:
     before = html.escape(note.text[: span.start_char])
     quote = html.escape(span.text)
     after = html.escape(note.text[span.end_char :])
-    return (
-        '<div style="white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; '
-        "line-height: 1.6; background: #f5f7f8; border-left: 3px solid #0f5c66; "
-        'padding: 0.75rem 1rem;">'
-        f'{before}<mark style="background: #ffe066; color: #111;">{quote}</mark>{after}</div>'
-    )
+    return f'<div class="evidence">{before}<mark>{quote}</mark>{after}</div>'
 
 
 def ask_llm(note: Note, prompt_version: str) -> Prediction | str:
@@ -66,37 +62,34 @@ def ask_llm(note: Note, prompt_version: str) -> Prediction | str:
 
 
 def show_result(title: str, note: Note, result: Prediction | str, confidence_help: str) -> None:
-    with st.container(border=True):
-        st.caption(title)
-        if isinstance(result, str):
-            st.error(result)
-            return
-        found = result.barrier is not Barrier.NONE
-        st.subheader(readable(result.barrier.value) if found else "No barrier", anchor=False)
-        st.write(DEFINITIONS[result.barrier])
-        # A horizontal container wraps on narrow screens, so the labels are never cut off.
-        with st.container(horizontal=True, gap="medium"):
-            ready = "Likely" if result.ready_within_48h else "Not likely"
-            st.metric("Medically ready in 48h", ready, width="content")
-            confidence = f"{result.confidence:.0%}"
-            st.metric("Confidence", confidence, help=confidence_help, width="content")
-        st.markdown("**Evidence in the note**")
-        st.html(highlighted_note(note, result))
-        st.caption(f"{result.model_version}, {result.prompt_version}")
+    st.caption(title)
+    if isinstance(result, str):
+        st.error(result)
+        return
+    found = result.barrier is not Barrier.NONE
+    st.subheader(readable(result.barrier.value) if found else "No barrier", anchor=False)
+    st.write(DEFINITIONS[result.barrier])
+    # A horizontal container wraps on narrow screens, so the labels are never cut off.
+    with st.container(horizontal=True, gap="large"):
+        ready = "Likely" if result.ready_within_48h else "Not likely"
+        st.metric("Medically ready in 48h", ready, width="content")
+        confidence = f"{result.confidence:.0%}"
+        st.metric("Confidence", confidence, help=confidence_help, width="content")
+    st.markdown("**Evidence in the note**")
+    st.html(highlighted_note(note, result))
+    st.caption(f"{result.model_version}, {result.prompt_version}")
 
 
 st.set_page_config(page_title="Clearway barrier detection", layout="wide")
-# Streamlit leaves a large gap at the top of the page by default.
-st.html("<style>.stMainBlockContainer { padding-top: 2.5rem; }</style>")
-st.title("Clearway", anchor=False)
-st.write(
-    "Finds what is holding up a patient's discharge, and shows the line in the note that says so."
-)
+st.html(Path(__file__).parent / "demo.css")
+with st.container(key="header", horizontal=True, vertical_alignment="center", gap="medium"):
+    st.title("Clearway", anchor=False, width="content")
+    st.markdown("Finds what is holding up a patient's discharge", width="content")
 
 note_side, result_side = st.columns([2, 3], gap="large")
 
 with note_side:
-    st.subheader("Ward note", anchor=False)
+    st.header("Ward note", anchor=False)
     examples = {note.note_id: note for note in load_notes("synthetic")}
     choice = st.selectbox("Start from", [OWN_NOTE, *examples])
     example = examples.get(choice)
@@ -104,7 +97,7 @@ with note_side:
     text = st.text_area(
         "Note text",
         value=example.text if example else "",
-        height=240,
+        height=260,
         key=f"text-{choice}",
         placeholder="Paste a made-up ward note here",
     )
@@ -157,16 +150,17 @@ with note_side:
             }
 
 with result_side:
-    st.subheader("Suggested barrier", anchor=False)
-    st.info("A suggestion for a clinician to confirm. It is not a discharge decision.")
-    show_baseline = st.toggle("Compare with the keyword baseline")
+    with st.container(horizontal=True, horizontal_alignment="distribute"):
+        st.header("Suggested barrier", anchor=False, width="content")
+        show_baseline = st.toggle("Compare with the keyword baseline")
+    st.markdown("For a clinician to confirm. This is **not a discharge decision**.")
 
     if "result" not in st.session_state:
-        with st.container(border=True):
-            st.write("No result yet. Add a note, confirm it is made up, then find the barrier.")
+        with st.container(key="empty", horizontal_alignment="center", vertical_alignment="center"):
+            st.markdown("Your result will appear here", width="content")
     else:
         result = st.session_state["result"]
-        columns = st.columns(2 if show_baseline else 1)
+        columns = st.columns(2 if show_baseline else 1, gap="medium")
         with columns[0]:
             show_result(
                 "LLM", result["note"], result["llm"], "The model's own estimate. Not calibrated."
