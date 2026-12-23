@@ -1,0 +1,33 @@
+# How the demo page looks. The few things this file can't do are in demo.css.
+# Secrets never go in this folder.
+[server]
+# Lets the page load the font from the static/ folder, so it makes no request to a font provider.
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#0B4A38"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F3"
+textColor = "#10231C"
+borderColor = "#C9D4CF"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+font = "Hanken Grotesk, sans-serif"
+# Page name, section headings, then the suggested barrier, which is the biggest thing on the page.
+headingFontSizes = ["1.375rem", "1.125rem", "2.25rem"]
+headingFontWeights = [700, 600, 600]
+metricValueFontSize = "1.375rem"
+metricValueFontWeight = 600
+
+[[theme.fontFaces]]
+family = "Hanken Grotesk"
+url = "app/static/HankenGrotesk.woff2"
+weight = "400 700"
+
+[client]
+# Hides the Deploy button and developer menu
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
