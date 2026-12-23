@@ -18,9 +18,8 @@ ANSWER = {
 
 def submit(app: AppTest) -> AppTest:
     app.run()
-    app.text_area[0].input(NOTE)
-    app.checkbox[0].check()
-    app.run()
+    app.text_area[0].input(NOTE).run()
+    app.checkbox[0].check().run()
     app.button[0].click()
     return app.run()
 
@@ -46,6 +45,20 @@ def test_needs_confirmation_that_the_note_is_made_up(app):
     app.run()
     app.text_area[0].input(NOTE).run()
     assert app.button[0].disabled
+
+
+@pytest.mark.parametrize("change", ["edit the text", "pick another note"])
+def test_a_different_note_clears_the_confirmation_and_the_old_result(app, change):
+    submit(app)
+    assert app.metric
+    if change == "edit the text":
+        app.text_area[0].input("A different note").run()
+    else:
+        app.selectbox[0].select("SYN-001").run()
+    assert not app.exception
+    assert app.checkbox[0].value is False
+    assert app.button[0].disabled
+    assert not app.metric
 
 
 def test_missing_api_key_is_explained(monkeypatch):

@@ -59,16 +59,26 @@ def show_result(title: str, note: Note, result: Prediction | str, confidence_hel
     st.caption(f"{result.model_version}, {result.prompt_version}")
 
 
+def note_changed() -> None:
+    """A different note needs its own confirmation, and must not sit above an old result."""
+    st.session_state["confirmed"] = False
+    st.session_state.pop("result", None)
+
+
 st.set_page_config(page_title="Clearway barrier detection", layout="wide")
 st.title("Clearway: discharge barrier detection")
 st.info("Each result is a suggestion for a clinician to confirm. It is not a discharge decision.")
 
 examples = {note.note_id: note for note in load_notes("synthetic")}
-choice = st.selectbox("Note", [OWN_NOTE, *examples])
+choice = st.selectbox("Note", [OWN_NOTE, *examples], on_change=note_changed)
 example = examples.get(choice)
 # The key includes the choice, so picking another example refreshes the box.
 text = st.text_area(
-    "Ward note", value=example.text if example else "", height=220, key=f"text-{choice}"
+    "Ward note",
+    value=example.text if example else "",
+    height=220,
+    key=f"text-{choice}",
+    on_change=note_changed,
 )
 
 note_types = ["ward_round", "nursing", "discharge_summary"]
@@ -83,6 +93,7 @@ prompt_version = right.selectbox("Prompt version", available_prompts())
 show_baseline = st.toggle("Compare with the keyword baseline")
 confirmed = st.checkbox(
     "This note is made up. It contains no real patient information.",
+    key="confirmed",
     help="The text is sent to an outside LLM provider, so real notes are not allowed.",
 )
 
