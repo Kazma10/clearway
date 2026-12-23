@@ -21,7 +21,7 @@ import json
 import random
 from pathlib import Path
 
-from clearway.data import DATA_DIR, GOLD_COLUMNS
+from clearway.data import DATA_DIR, GOLD_COLUMNS, GOLD_PATH, load_gold, load_notes
 from clearway.models import Note
 
 DATASET_VERSION = "synthetic-v1"
@@ -513,18 +513,33 @@ def write_label_template(notes: list[Note], path: Path) -> bool:
     return True
 
 
+def check_labels_still_apply(notes: list[Note], current: list[Note], labels_path: Path) -> None:
+    """Stop if labels exist for the current notes and the new notes are different.
+
+    IDs are reused, so the old labels would silently be scored against the wrong notes.
+    """
+    if labels_path.exists() and load_gold(labels_path) and notes != current:
+        raise SystemExit(
+            f"Stopped: {labels_path.name} already has labels for the current notes, and these "
+            "notes are different. Nothing was changed. Move the labels file elsewhere first."
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate the synthetic ward notes.")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
 
     notes = build_notes(args.seed)
-    write_dataset(notes, DATA_DIR / "synthetic", args.seed)
+    folder = DATA_DIR / "synthetic"
+    current = load_notes("synthetic") if (folder / "notes.jsonl").exists() else []
+    check_labels_still_apply(notes, current, GOLD_PATH)
+    write_dataset(notes, folder, args.seed)
     print(f"Wrote {len(notes)} notes to data/synthetic/")
-    if write_label_template(notes, DATA_DIR / "gold" / "labels.csv"):
+    if write_label_template(notes, GOLD_PATH):
         print("Wrote an empty label sheet to data/gold/labels.csv")
     else:
-        print("Kept the existing data/gold/labels.csv. If notes changed, its labels may be stale.")
+        print("Kept the existing data/gold/labels.csv")
 
 
 if __name__ == "__main__":

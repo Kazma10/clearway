@@ -2,7 +2,12 @@ import pytest
 
 from clearway.data import load_gold, load_notes
 from clearway.models import Barrier
-from scripts.generate_notes import NOTES, build_notes, write_label_template
+from scripts.generate_notes import (
+    NOTES,
+    build_notes,
+    check_labels_still_apply,
+    write_label_template,
+)
 
 HEADER = "note_id,barrier,ready_within_48h,labeller_id,notes\n"
 
@@ -29,6 +34,18 @@ def test_label_template_is_blank_and_never_overwritten(tmp_path):
     path.write_text(HEADER + "SYN-001,none,true,CW,\n")
     assert write_label_template(notes, path) is False
     assert load_gold(path)["SYN-001"].labeller_id == "CW"
+
+
+def test_labelled_notes_cannot_be_replaced_by_different_ones(tmp_path):
+    path = tmp_path / "labels.csv"
+    old, new = build_notes(seed=1), build_notes(seed=2)
+    write_label_template(old, path)
+    check_labels_still_apply(new, old, path)  # Blank labels: fine to replace the notes.
+
+    path.write_text(HEADER + "SYN-001,none,true,CW,\n")
+    check_labels_still_apply(old, old, path)  # Same notes: labels still apply.
+    with pytest.raises(SystemExit, match="Nothing was changed"):
+        check_labels_still_apply(new, old, path)
 
 
 def test_labels_saved_from_excel_load(tmp_path):
